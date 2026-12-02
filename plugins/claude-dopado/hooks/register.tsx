@@ -9,7 +9,13 @@ const conexion = atom({ plugin: 'claude-dopado', key: 'conexion' } as const, 'si
 
 const miles = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.')
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
-const dinero = (v: number) => `$ ${miles(v)}`
+const dinero = (v: number) => (v < 100 ? `US$ ${v.toFixed(2).replace('.', ',')}` : `US$ ${miles(v)}`)
+const tokensTxt = (t: number) => (t >= 1e6 ? `${(t / 1e6).toFixed(1).replace('.', ',')} M` : miles(t))
+// Lo que ahorra Claude Dopado, medido el 2/12/2026 con las mismas tareas con y sin Dopado (banco de Allbase, costo a
+// precio de la API): 9 a 23 % menos, 15 % de promedio. Lo que gastó tu Claude es lo que habría gastado sin Dopado menos
+// ese 15 %; la diferencia es lo que te ahorró. Es una estimación y el chip lo dice.
+const DOPADO = 0.15
+const ahorrado = (v: number) => (v * DOPADO) / (1 - DOPADO)
 
 async function contar($: EngineInterface) {
   // La carpeta de Claude Code de la persona: la de CLAUDE_CONFIG_DIR si la usa, si no ~/.claude.
@@ -69,13 +75,9 @@ export const register: Register = on => {
     const a = await read($, ahorro)
     const c = await read($, conexion)
     const { Box, Text } = $.ui.resolve(e)
-    // El ahorro del mes; a principio de mes, hasta que pase el precio del plan, el del mes anterior.
-    const ahorroDe = (u: number) => (a?.plan && u > a.plan ? `ahorraste ${dinero(u - a.plan)}` : null)
-    const pct = (u: number) => `(${Math.round(((u - (a?.plan ?? 0)) / u) * 100)} %)`
+    // Lo que te ahorró Dopado este mes, en tokens y a precio de la API (estimado con el promedio medido).
     let cifra = 'activo'
-    if (a && ahorroDe(a.usd)) cifra = `${ahorroDe(a.usd)} este mes ${pct(a.usd)}`
-    else if (a && ahorroDe(a.usdAntes)) cifra = `${ahorroDe(a.usdAntes)} en ${MESES[a.mesAntes]} ${pct(a.usdAntes)}`
-    else if (a && a.usd > 0) cifra = `este mes: ${dinero(a.usd)} a precio de la API`
+    if (a && a.tokens > 0) cifra = `te ahorró ~${tokensTxt(ahorrado(a.tokens))} tokens este mes (~${dinero(ahorrado(a.usd))}, estimado)`
     const estado = c === 'sin-saber' ? null : c === 'conectado' ? 'Allbase conectado' : 'Allbase sin conectar: escribe /mcp'
     const colorEstado = c === 'conectado' ? '#3ee08e' : '#f1c66e'
 

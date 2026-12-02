@@ -8,7 +8,7 @@
     {
       "name": "claude-dopado",
       "source": "./plugins/claude-dopado",
-      "description": "Claude Dopado: el ahorro del mes frente a la API y si Allbase está conectado, arriba del cuadro de texto."
+      "description": "Claude Dopado: lo que te ahorró Claude Dopado este mes (estimado) y si Allbase está conectado, arriba del cuadro de texto."
     }
   ]
 }
