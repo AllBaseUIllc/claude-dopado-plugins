@@ -10,7 +10,7 @@ const conexion = atom({ plugin: 'claude-dopado', key: 'conexion' } as const, 'si
 const miles = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.')
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 const dinero = (v: number) => (v < 100 ? `US$ ${v.toFixed(2).replace('.', ',')}` : `US$ ${miles(v)}`)
-const tokensTxt = (t: number) => (t >= 1e6 ? `${(t / 1e6).toFixed(1).replace('.', ',')} M` : miles(t))
+const tokensTxt = (t: number) => (t >= 1e5 ? `${(t / 1e6).toFixed(1).replace('.', ',')} M` : miles(t))
 // Lo que ahorra Claude Dopado, medido el 2/12/2026 con las mismas tareas con y sin Dopado (banco de Allbase, costo a
 // precio de la API): 9 a 23 % menos, 15 % de promedio. Lo que gastó tu Claude es lo que habría gastado sin Dopado menos
 // ese 15 %; la diferencia es lo que te ahorró. Es una estimación y el chip lo dice.
