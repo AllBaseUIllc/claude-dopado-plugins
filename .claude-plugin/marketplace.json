@@ -1,0 +1,14 @@
+{
+  "name": "claude-dopado",
+  "description": "Plugins de Claude Dopado",
+  "owner": {
+    "name": "Allbase"
+  },
+  "plugins": [
+    {
+      "name": "claude-dopado",
+      "source": "./plugins/claude-dopado",
+      "description": "Claude Dopado: el ahorro del mes frente a la API y si Allbase está conectado, arriba del cuadro de texto."
+    }
+  ]
+}

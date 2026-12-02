@@ -1,0 +1,9 @@
+{
+  "name": "claude-dopado",
+  "version": "0.1.0",
+  "description": "Claude Dopado: el ahorro del mes frente a la API y si Allbase está conectado, arriba del cuadro de texto.",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "Allbase"
+  }
+}
